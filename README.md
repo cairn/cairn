@@ -59,28 +59,6 @@ Or download binaries directly from the [Releases](https://github.com/cairn/cairn
 
 The install script and the Homebrew formula also link the binary as `agent`, so `agent` runs Cairn too. The link is only made when that name is free in the install directory; an existing `agent` belonging to another tool is left untouched.
 
-### Ubuntu 24.04 and later
-
-Ubuntu restricts unprivileged user namespaces (`apparmor_restrict_unprivileged_userns`), which Cairn's sandbox needs. Without an exception, sandboxed commands fail with `bwrap: setting up uid map: Permission denied`. Give the Cairn binary a scoped AppArmor profile instead of weakening the system-wide setting. Save this as `/etc/apparmor.d/cairn`:
-
-```
-abi <abi/4.0>,
-include <tunables/global>
-
-profile cairn /home/*/.local/bin/cairn flags=(unconfined) {
-  userns,
-  include if exists <local/cairn>
-}
-```
-
-Then load it:
-
-```sh
-sudo apparmor_parser -r /etc/apparmor.d/cairn
-```
-
-The path in the profile is where the install script puts the binary for a normal user install. If you installed as root, the binary is at `/usr/local/bin/cairn`; use that path in the profile instead. Do not disable `apparmor_restrict_unprivileged_userns` system-wide: the profile above grants the permission to Cairn only.
-
 ## Updating
 
 Run the built-in update command:

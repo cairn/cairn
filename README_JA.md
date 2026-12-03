@@ -61,28 +61,6 @@ bun add -g cairn-code   # or: npm install -g cairn-code
 
 インストールスクリプトと Homebrew のフォーミュラは、バイナリを `agent` としてもリンクするため、`agent` を実行することでも Cairn が起動します。このリンクは、インストール先ディレクトリでその名前が未使用の場合にのみ作成されます。すでに他のツールのものである `agent` は、そのまま残されます。
 
-### Ubuntu 24.04 以降
-
-Ubuntu は非特権ユーザー名前空間（`apparmor_restrict_unprivileged_userns`）を制限していますが、Cairn のサンドボックスにはこれが必要です。例外がない場合、サンドボックス内のコマンドは `bwrap: setting up uid map: Permission denied` というエラーで失敗します。システム全体の設定を弱めるのではなく、Cairn のバイナリに限定した AppArmor プロファイルを与えてください。次の内容を `/etc/apparmor.d/cairn` として保存します：
-
-```
-abi <abi/4.0>,
-include <tunables/global>
-
-profile cairn /home/*/.local/bin/cairn flags=(unconfined) {
-  userns,
-  include if exists <local/cairn>
-}
-```
-
-次に、読み込みます：
-
-```sh
-sudo apparmor_parser -r /etc/apparmor.d/cairn
-```
-
-プロファイル内のパスは、インストールスクリプトが通常のユーザーインストールでバイナリを配置する場所です。root としてインストールした場合、バイナリは `/usr/local/bin/cairn` にあります。その場合は、プロファイル内のパスをそちらに置き換えてください。`apparmor_restrict_unprivileged_userns` をシステム全体で無効化しないでください。上記のプロファイルは、Cairn にのみ権限を与えます。
-
 ## アップデート
 
 組み込みの更新コマンドを実行します：
