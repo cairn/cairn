@@ -31,7 +31,7 @@ Cairn runs on macOS, Linux, and Windows. It lives in your terminal and works acr
 Install the latest release binary:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.11/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.sh | sh
 ```
 
 > **Note:** The version tag in the URL above is pinned for security.
@@ -39,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.11/install.sh | sh
 On Windows, in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/cairn/cairn/v0.3.11/install.ps1 | iex
+irm https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.ps1 | iex
 ```
 
 > **Note:** The version tag in that URL is pinned the same way.
@@ -58,6 +58,28 @@ Or download binaries directly from the [Releases](https://github.com/cairn/cairn
 - **Windows (x86_64)**: `cairn-code-windows-x86_64.exe`
 
 The install script and the Homebrew formula also link the binary as `agent`, so `agent` runs Cairn too. The link is only made when that name is free in the install directory; an existing `agent` belonging to another tool is left untouched.
+
+### Ubuntu 24.04 and later
+
+Ubuntu restricts unprivileged user namespaces (`apparmor_restrict_unprivileged_userns`), which Cairn's sandbox needs. Without an exception, sandboxed commands fail with `bwrap: setting up uid map: Permission denied`. Give the Cairn binary a scoped AppArmor profile instead of weakening the system-wide setting. Save this as `/etc/apparmor.d/cairn`:
+
+```
+abi <abi/4.0>,
+include <tunables/global>
+
+profile cairn /home/*/.local/bin/cairn flags=(unconfined) {
+  userns,
+  include if exists <local/cairn>
+}
+```
+
+Then load it:
+
+```sh
+sudo apparmor_parser -r /etc/apparmor.d/cairn
+```
+
+The path in the profile is where the install script puts the binary for a normal user install. If you installed as root, the binary is at `/usr/local/bin/cairn`; use that path in the profile instead. Do not disable `apparmor_restrict_unprivileged_userns` system-wide: the profile above grants the permission to Cairn only.
 
 ## Updating
 
