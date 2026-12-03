@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.12
+
+- Data loss fix: `edit_file` could silently delete the text it matched when a model sent a misspelled parameter name; it now requires `new_string`, and multi-edits apply atomically, all or nothing.
+- Compaction is now a first-class part of the session: fold boundaries persist across resume, idle folds are named with their cache timing and an off switch, the turn footer shows how long each run took, returning after time away leaves a single recap line, and Ctrl+L opens the compacted transcript.
+- Auto approval mode arrives, with goal runs able to engage it for one-time tool grants, and the mode cycles with Shift+Tab and shows in the status bar.
+- Cairn can drive external agents (Claude Code, Codex, OpenCode, Pi), with in-progress tool calls closed cleanly on cancel.
+- Antigravity is gone entirely, and the Cohere provider is removed.
+- Tabs keep their own state: verbose mode, turn durations, recaps, and composer undo are per tab.
+- New Omarchy theme, theme previews on a real sample session, in-chat search with regex mode, and a "Waiting on" header naming what holds the queue.
+- This release is unsigned, as the signing key is not yet in place: downloads are checked against the published checksums exactly as in previous releases.
+
 ## 0.3.11
 
 - A full bug review sweep: twenty-five confirmed bugs found and fixed across Cairn and its runtime, including the items below.

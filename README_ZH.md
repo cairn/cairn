@@ -33,7 +33,7 @@ Cairn 可在 macOS、Linux 和 Windows 上运行。它驻留在你的终端中�
 安装最新发布版的二进制文件：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.11/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.sh | sh
 ```
 
 > **注意：** 上方 URL 中的版本标签出于安全原因被固定。
@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.11/install.sh | sh
 在 Windows 上，使用 PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/cairn/cairn/v0.3.11/install.ps1 | iex
+irm https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.ps1 | iex
 ```
 
 > **注意：** 该 URL 中的版本标签同样被固定。
@@ -60,6 +60,28 @@ bun add -g cairn-code   # 或：npm install -g cairn-code
 - **Windows (x86_64)**：`cairn-code-windows-x86_64.exe`
 
 安装脚本和 Homebrew 公式还会将该二进制文件链接为 `agent`，因此运行 `agent` 同样可以启动 Cairn。该链接仅在安装目录中该名称未被占用时创建；已属于其他工具的 `agent` 不会被改动。
+
+### Ubuntu 24.04 及更高版本
+
+Ubuntu 限制非特权用户命名空间（`apparmor_restrict_unprivileged_userns`），而 Cairn 的沙箱需要用到它。没有例外规则时，沙箱命令会失败并报错 `bwrap: setting up uid map: Permission denied`。应为 Cairn 的二进制文件配置一个作用范围明确的 AppArmor 配置文件，而不是削弱系统范围的设置。将其保存为 `/etc/apparmor.d/cairn`：
+
+```
+abi <abi/4.0>,
+include <tunables/global>
+
+profile cairn /home/*/.local/bin/cairn flags=(unconfined) {
+  userns,
+  include if exists <local/cairn>
+}
+```
+
+然后加载它：
+
+```sh
+sudo apparmor_parser -r /etc/apparmor.d/cairn
+```
+
+配置文件中的路径是安装脚本为普通用户安装时放置二进制文件的位置。如果以 root 身份安装，二进制文件位于 `/usr/local/bin/cairn`；请在配置文件中改用该路径。不要在系统范围内禁用 `apparmor_restrict_unprivileged_userns`：上述配置文件仅向 Cairn 授予该权限。
 
 ## 更新
 
