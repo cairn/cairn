@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+- Signed releases: `cairn update` now checks a signed release manifest before installing anything, and refuses a download that does not match it. Earlier versions cannot verify the signature, so update to 0.4.0 once by hand (re-run the install one-liner or download the binary from this release); `cairn update` works normally from 0.4.0 on.
+- New sessions start in Auto approval mode, and the mode cycle is simpler: the Interactive and accept-edits modes are gone, and a saved Interactive setting now means Auto.
+- Queued prompts stack into one block instead of separate lines.
+- Images opened with `read_file` are shown instead of failing.
+- Edits and file writes are checked after they land, and edits keep each file's line endings and final newline as they were.
+- A cleaner screen: the welcome-screen cairn and the transcript scrollbar are removed, and the permission prompt takes the todo panel's place while it is up.
+- Tabs keep their own pickers, warnings, and overlays.
+- Fixes to the shell sandbox, MCP servers, and sign-in token handling.
+
 ## 0.3.12
 
 - Data loss fix: `edit_file` could silently delete the text it matched when a model sent a misspelled parameter name; it now requires `new_string`, and multi-edits apply atomically, all or nothing.

@@ -33,7 +33,7 @@ Cairn は macOS、Linux、Windows で動作します。ターミナルに常駐�
 最新リリースのバイナリをインストールします：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.4.0/install.sh | sh
 ```
 
 > **注：** 上記の URL のバージョンタグは、セキュリティのため固定されています。
@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.sh | sh
 Windows では、PowerShell で：
 
 ```powershell
-irm https://raw.githubusercontent.com/cairn/cairn/v0.3.12/install.ps1 | iex
+irm https://raw.githubusercontent.com/cairn/cairn/v0.4.0/install.ps1 | iex
 ```
 
 > **注：** その URL のバージョンタグも同様に固定されています。
