@@ -5,7 +5,7 @@
 # Cairn
 
 <p align="center">
-  <a href="https://github.com/cairn/cairn/blob/main/README.md">English</a> | <a href="https://github.com/cairn/cairn/blob/main/README_ZH.md">中文</a> | <strong>日本語</strong>
+  <a href="https://github.com/cairn/cairn/blob/main/README.md">English</a> | <a href="https://github.com/cairn/cairn/blob/main/README_ZH.md">中文</a> | <strong>日本語</strong> | <a href="https://github.com/cairn/cairn/blob/main/README_RU.md">Русский</a>
 </p>
 
 > **訳注：** このドキュメントは英語版 README の日本語訳です。内容に相違がある場合は、英語版が優先されます。
