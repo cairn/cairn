@@ -5,7 +5,7 @@
 # Cairn
 
 <p align="center">
-  <strong>English</strong> | <a href="https://github.com/cairn/cairn/blob/main/README_ZH.md">中文</a> | <a href="https://github.com/cairn/cairn/blob/main/README_JA.md">日本語</a>
+  <strong>English</strong> | <a href="https://github.com/cairn/cairn/blob/main/README_ZH.md">中文</a> | <a href="https://github.com/cairn/cairn/blob/main/README_JA.md">日本語</a> | <a href="https://github.com/cairn/cairn/blob/main/README_RU.md">Русский</a>
 </p>
 
 > **Official distribution:** Cairn is distributed only from this GitHub repository, through the Releases page and the install scripts below, through Cairn's official Homebrew tap (`brew tap cairn/tap`, then `brew install cairn`), and on npm as [`cairn-code`](https://www.npmjs.com/package/cairn-code) (0.3.6 and later). It is not published on any other package manager. Any other package using the Cairn name is unofficial, unrelated to this project, and not endorsed by Cairn.
