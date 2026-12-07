@@ -2,7 +2,7 @@
 
 ## 0.4.0
 
-- Signed releases: `cairn update` now checks a signed release manifest before installing anything, and refuses a download that does not match it. Earlier versions cannot verify the signature, so update to 0.4.0 once by hand (re-run the install one-liner or download the binary from this release); `cairn update` works normally from 0.4.0 on.
+- `cairn update` works again. Since 0.3.6 it has required a signed release, and 0.4.0 is the first one. If you are on 0.3.6 through 0.3.12, update to 0.4.0 by hand once (re-run the install one-liner or download the binary from this release).
 - New sessions start in Auto approval mode, and the mode cycle is simpler: the Interactive and accept-edits modes are gone, and a saved Interactive setting now means Auto.
 - Queued prompts stack into one block instead of separate lines.
 - Images opened with `read_file` are shown instead of failing.
