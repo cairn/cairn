@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1
+
+- Ollama and llama.cpp are now one local provider. With no host set, Cairn finds whichever is running, and llama.cpp models report their real context size. Saved Ollama settings keep working.
+- The model string shows the reasoning effort in use, including the provider's own default, and the effort picker drops its separate "default" entry.
+- The status bar shows how much memory Cairn's own processes use. When that runs high, new subagents, background shells, and MCP servers wait until memory frees up; your turn is never held.
+- The model now knows the approval mode on every turn, plus the session's working directory, date, and git state.
+- A turn against a local model server that is not running fails in seconds instead of after about 80 seconds of retries.
+- Fixes: CPU spin while a permission prompt is open, Windows console input, and file search on Windows network shares.
+
 ## 0.4.0
 
 - `cairn update` works again. Since 0.3.6 it has required a signed release, and 0.4.0 is the first one. If you are on 0.3.6 through 0.3.12, update to 0.4.0 by hand once (re-run the install one-liner or download the binary from this release).

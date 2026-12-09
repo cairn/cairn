@@ -33,7 +33,7 @@ Cairn работает в macOS, Linux и Windows. Он живёт в вашем
 Установите бинарный файл последнего релиза:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.4.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.4.1/install.sh | sh
 ```
 
 > **Примечание.** Тег версии в URL выше закреплён в целях безопасности.
@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/cairn/cairn/v0.4.0/install.sh | sh
 В Windows, в PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/cairn/cairn/v0.4.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/cairn/cairn/v0.4.1/install.ps1 | iex
 ```
 
 > **Примечание.** Тег версии в этом URL закреплён таким же образом.
