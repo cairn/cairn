@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+- Cairn's runtime is now a separate program, `cairn-runtime`. It ships in every release next to `cairn`, has its own signed update, and installs itself the first time you start Cairn.
+- Auto mode is stricter. It can block a call outright, judges a call by what it touches, and no longer takes a tool's word that it only reads. Build commands need a trusted workspace, and scripts run in the sandbox.
+- The sandbox blocks network hosts you haven't allowed and asks about them once the turn ends. It refuses credential reads by default and stops agents editing Cairn's own settings.
+- Cairn can run as an MCP server, and supports hooks for every Claude hook event.
+- Next-prompt suggestions are back.
+- New: `/usage`, a `/limits` picker, a context usage breakdown, notebook editing, and messages to running subagents. Each tab keeps its own pickers, panels and search.
+- OpenRouter requests use prompt caching. New Wafer provider, and custom headers for gateways.
+- Usage counting: in Auto mode, Cairn sends a daily anonymous count of how the approval check went, with no identifiers. The same opt-outs apply.
+- Known issue, fixed in 0.5.1: in two cases a call that should ask for approval runs without asking. Until then, take care running Cairn on repositories or pages you don't trust.
+
 ## 0.4.1
 
 - Ollama and llama.cpp are now one local provider. With no host set, Cairn finds whichever is running, and llama.cpp models report their real context size. Saved Ollama settings keep working.
