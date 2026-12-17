@@ -10,7 +10,7 @@
 - New: `/usage`, a `/limits` picker, a context usage breakdown, notebook editing, and messages to running subagents. Each tab keeps its own pickers, panels and search.
 - OpenRouter requests use prompt caching. New Wafer provider, and custom headers for gateways.
 - Usage counting: in Auto mode, Cairn sends a daily anonymous count of how the approval check went, with no identifiers. The same opt-outs apply.
-- Known issue, fixed in 0.5.1: in two cases a call that should ask for approval runs without asking. Until then, take care running Cairn on repositories or pages you don't trust.
+- Known issue, to be fixed in 0.5.1: in two cases a call that should ask for approval runs without asking. Until then, take care running Cairn on repositories or pages you don't trust.
 
 ## 0.4.1
 
