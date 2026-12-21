@@ -15,3 +15,7 @@ PR titles, and the headline used when a PR is squashed and merged, use Conventio
 Example: `docs(readme): Add Russian translation`.
 
 Commit subjects follow the same shape with a lowercase description, as in the other Cairn repos.
+
+## Attribution
+
+Do not attribute commits, pull requests, or documentation to any AI product other than Cairn, for example `Co-Authored-By: Claude ...`, `Generated with Claude Code`, or similar trailers, badges, or footers. Describe the change itself and leave the tool out.
