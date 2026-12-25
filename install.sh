@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-# Cairn Code installer (Linux & macOS)
+# Cairn installer (Linux & macOS)
 # Usage: curl -fsSL https://raw.githubusercontent.com/cairn/cairn/main/install.sh | sh
 
 REPO="cairn/cairn"
@@ -42,7 +42,7 @@ case "$OS" in
         esac
         ;;
     *)
-        echo "Error: Unsupported operating system '${OS}'. Cairn Code supports macOS and Linux." >&2
+        echo "Error: Unsupported operating system '${OS}'. Cairn supports macOS and Linux." >&2
         exit 1
         ;;
 esac
@@ -172,7 +172,7 @@ fi
 
 # Require curl
 if ! command -v curl >/dev/null 2>&1; then
-    echo "Error: curl is required to download Cairn Code." >&2
+    echo "Error: curl is required to download Cairn." >&2
     exit 1
 fi
 
@@ -220,7 +220,7 @@ TMP_FILE="$(mktemp "${TMPDIR:-/tmp}/cairn.XXXXXX")"
 TMP_SUMS="$(mktemp "${TMPDIR:-/tmp}/cairn-sums.XXXXXX")"
 trap 'rm -f "$TMP_FILE" "$TMP_SUMS"' EXIT
 
-echo "Downloading Cairn Code from ${DOWNLOAD_URL}..."
+echo "Downloading Cairn from ${DOWNLOAD_URL}..."
 if ! curl -fsSL "$DOWNLOAD_URL" -o "$TMP_FILE"; then
     echo "Error: Failed to download ${ASSET_NAME} from ${DOWNLOAD_URL}." >&2
     if [ "$OS" = "Darwin" ]; then
@@ -272,7 +272,7 @@ trap - EXIT
 # Clean up the checksums file
 rm -f "$TMP_SUMS"
 
-echo "Installed Cairn Code to ${DEST}"
+echo "Installed Cairn to ${DEST}"
 
 # Claim the generic `agent` name in this directory too, the way the other
 # terminal agents do: an `agent` symlink to the binary just installed, so
