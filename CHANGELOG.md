@@ -2,6 +2,7 @@
 
 ## 0.5.1
 
+- Two cases where a call could run without asking are fixed: subagents now inherit the parent's approval posture instead of auto-approving, and the read-only skill tool no longer saves files.
 - Prompt approvals are bound to the exact call shown, and an approval spent on one call never covers another.
 - Unlisted network hosts in the sandbox are now asked about during the turn, not only after it ends.
 - ChatGPT sign-in now completes reliably and accepts that account's models.
@@ -10,7 +11,6 @@
 - The runtime prices Claude 5.6, preserves redacted thinking blocks, carries MCP tool-result images to the model, and warns when a model is nearing retirement.
 - Hooks now run at session end and in one-shot runs.
 - Hardening across OAuth, MCP, JSON, tar, sandbox addresses and secret masking.
-- Known issue: in two cases a call that should ask for approval can still run without asking. Until fixed, take care running Cairn on repositories or pages you don't trust.
 
 ## 0.5.0
 
