@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.1
+
+- Prompt approvals are bound to the exact call shown, and an approval spent on one call never covers another.
+- Unlisted network hosts in the sandbox are now asked about during the turn, not only after it ends.
+- ChatGPT sign-in now completes reliably and accepts that account's models.
+- New: `/plugin` browser with a review step, `/mcp` reconnect, `/goal clear` with stop-check state, `/snow` snowfall toggle, horizontal scrolling for wide code blocks, tool-result images in the transcript, per-session draft autosave, and an exit guard while work is running.
+- Print mode reads the whole prompt from stdin or a file, keeping line breaks, blank lines and indentation.
+- The runtime prices Claude 5.6, preserves redacted thinking blocks, carries MCP tool-result images to the model, and warns when a model is nearing retirement.
+- Hooks now run at session end and in one-shot runs.
+- Hardening across OAuth, MCP, JSON, tar, sandbox addresses and secret masking.
+- Known issue: in two cases a call that should ask for approval can still run without asking. Until fixed, take care running Cairn on repositories or pages you don't trust.
+
 ## 0.5.0
 
 - Cairn's runtime is now a separate program, `cairn-runtime`. It ships in every release next to `cairn`, has its own signed update, and installs itself the first time you start Cairn.
