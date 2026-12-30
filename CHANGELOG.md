@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.2
+
+- The runtime blocks replies and tool calls that reproduce its system prompt, and the system prompt now tells the model not to read it out.
+- Skill folders are scanned for malware indicators when loaded, and flagged skills can be deleted with approval.
+- Hard-blocked actions are rechecked at execution time, and a saved `ask` now outranks a saved `allow` grant.
+- New: `cairn-runtime check-integrity` reports weakened tests, assertions, coverage thresholds, CI steps, or added suppressions against a base ref.
+- Claude Sonnet 5.6 thinking is always on, and stops caused by rejected schema enforcement are retried instead of shown to users.
+- Compaction notes name the skills read in the session, and the summarizer has a larger token budget.
+- Goal objectives can be up to 8,000 characters, and a refused goal no longer runs as an ordinary turn.
+- New: `/stats` shows renderer counters, the turn footer counts tool calls and searches, and the exit guard and status probe handle multiple tabs correctly.
+- Faster help output and startup for Linux musl builds.
+
 ## 0.5.1
 
 - Two cases where a call could run without asking are fixed: subagents now inherit the parent's approval posture instead of auto-approving, and the read-only skill tool no longer saves files.
