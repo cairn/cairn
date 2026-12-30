@@ -2,7 +2,6 @@
 
 ## 0.5.2
 
-- The runtime blocks replies and tool calls that reproduce its system prompt, and the system prompt now tells the model not to read it out.
 - Skill folders are scanned for malware indicators when loaded, and flagged skills can be deleted with approval.
 - Hard-blocked actions are rechecked at execution time, and a saved `ask` now outranks a saved `allow` grant.
 - New: `cairn-runtime check-integrity` reports weakened tests, assertions, coverage thresholds, CI steps, or added suppressions against a base ref.
