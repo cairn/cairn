@@ -2,7 +2,7 @@
 
 ## 0.5.2
 
-- Skill folders are scanned for malware indicators when loaded, and flagged skills can be deleted with approval.
+- Skill folders are scanned for malware indicators on every load; a skill with a severe finding is refused and cannot be approved to run, and deleting it takes a separate approval.
 - Hard-blocked actions are rechecked at execution time, and a saved `ask` now outranks a saved `allow` grant.
 - New: `cairn-runtime check-integrity` reports weakened tests, assertions, coverage thresholds, CI steps, or added suppressions against a base ref.
 - Claude Sonnet 5.6 thinking is always on, and stops caused by rejected schema enforcement are retried instead of shown to users.
