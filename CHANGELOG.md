@@ -9,7 +9,6 @@
 - Compaction notes name the skills read in the session, and the summarizer has a larger token budget.
 - Goal objectives can be up to 8,000 characters, and a refused goal no longer runs as an ordinary turn.
 - New: `/stats` shows renderer counters, the turn footer counts tool calls and searches, and the exit guard and status probe handle multiple tabs correctly.
-- Faster help output and startup for Linux musl builds.
 
 ## 0.5.1
 
