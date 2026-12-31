@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.3
+
+- Jobs with two or more tool calls no longer hang, and the runtime no longer crashes at startup. The Linux runtime starts again on Ubuntu 24.04.
+- The default Anthropic model is now Claude Sonnet 5.6, and the frontend refuses an effort a model does not support before switching to it.
+- New: `--verbosity` and `--reasoning-summary` CLI flags and session options.
+- Config files accept comments and trailing commas, and an auxiliary model can be configured for side tasks.
+- Sandbox filesystem ask lists now prompt after the turn, with a session grant or a permanent removal from the ask list.
+- Composer suggestions open above the composer.
+- Twigpine OpenGateway keys are now redacted from commands, logs and outbound text.
+
 ## 0.5.2
 
 - Skill folders are scanned for malware indicators on every load; a skill with a severe finding is refused and cannot be approved to run, and deleting it takes a separate approval.
