@@ -1,4 +1,4 @@
-# Cairn Code installer (Windows)
+# Cairn installer (Windows)
 # Usage: irm https://raw.githubusercontent.com/cairn/cairn/main/install.ps1 | iex
 #
 # This is the Windows counterpart of install.sh and follows the same
@@ -170,7 +170,7 @@ $TempFile = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRa
 $TempSums = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName() + ".txt")
 
 try {
-    Write-Host "Downloading Cairn Code from $DownloadUrl..."
+    Write-Host "Downloading Cairn from $DownloadUrl..."
     Invoke-WebRequest -Uri $DownloadUrl -OutFile $TempFile -Headers $Headers -UseBasicParsing
 
     Write-Host "Downloading checksums from $ChecksumUrl..."
@@ -200,7 +200,7 @@ try {
     $Dest = Join-Path $InstallDir $BinaryName
     Move-Item -Path $TempFile -Destination $Dest -Force
 
-    Write-Host "Installed Cairn Code to $Dest"
+    Write-Host "Installed Cairn to $Dest"
 
     # Verify installation
     try {
