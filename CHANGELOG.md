@@ -2,7 +2,7 @@
 
 ## 0.5.3
 
-- Jobs with two or more tool calls no longer hang, and the runtime no longer crashes at startup. The Linux runtime starts again on Ubuntu 24.04.
+- Jobs with two or more tool calls no longer hang, and the runtime no longer crashes at startup. The hang came from an upstream bug in V's garbage collector (vgc), not from Cairn's runtime; 0.5.3 ships with the fix, and we proposed it upstream in [vlang/v#39351](https://github.com/vlang/v/pull/39351). The startup crash was a Cairn bug and is fixed.
 - The default Anthropic model is now Claude Sonnet 5.6, and the frontend refuses an effort a model does not support before switching to it.
 - New: `--verbosity` and `--reasoning-summary` CLI flags and session options.
 - Config files accept comments and trailing commas, and an auxiliary model can be configured for side tasks.
