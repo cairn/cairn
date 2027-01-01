@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.4
+
+- Sandbox ask prompts now do what they say. "Always allow" removes the entry from your ask list, auto-approve mode shows the prompt instead of refusing, and Yes on a network request is no longer read as No.
+- Saved conversations open without waiting for MCP servers. Tools from a slow server join on a later turn.
+- Starting a command no longer hangs in rare cases.
+- File tools now follow the same credential rules as shell commands, so reading a private SSH key is refused in both unless you allow it. Auto mode also flags commands that contain a live API key.
+- OpenCode Go is now a custom provider instead of a built-in one. If you already use it, Cairn moves your setup over, and `/limits` still shows your usage.
+- MCP tools that run for a long time are followed until they finish.
+- Cairn can page through and search large tool results, and suggests close matches when a file name is wrong.
+- ChatGPT models show their real context window, and long slash command descriptions stay in their column.
+
 ## 0.5.3
 
 - Jobs with two or more tool calls no longer hang, and the runtime no longer crashes at startup. The hang came from an upstream bug in V's garbage collector (vgc), not from Cairn's runtime; 0.5.3 ships with the fix, and we proposed it upstream in [vlang/v#39351](https://github.com/vlang/v/pull/39351). The startup crash was a Cairn bug and is fixed.
