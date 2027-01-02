@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.5
+
+- MCP tools are remembered between sessions, so they are ready at startup and each server starts when it is first needed.
+- One-shot runs with `-p` can now use MCP tools. A server that takes more than a second to start can still miss the run.
+- Cairn now warns you at startup when an MCP server's program is missing.
+- Auto mode now asks before common Git commands that throw away all your uncommitted work or stashes, such as `git restore .` and `git stash drop`, unless you already allowed them. Restoring single files, or using an unusual file pattern, is still left to the automatic check.
+- Approval checks no longer fail when a reasoning model needs more room to reach its verdict.
+- x-si now uses only Cairn's own sign-in. If you relied on another app's sign-in, sign in again.
+
 ## 0.5.4
 
 - Sandbox ask prompts now do what they say. "Always allow" removes the entry from your ask list, auto-approve mode shows the prompt instead of refusing, and Yes on a network request is no longer read as No.
